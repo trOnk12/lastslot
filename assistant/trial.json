@@ -1,0 +1,14 @@
+{
+  "en_exact":  {"action":"propose","slot":"tue-1800"},
+  "pl_exact":  {"action":"propose","slot":"tue-1800"},
+  "en_after":  {"action":"propose","slot":"tue-1900"},
+  "pl_after":  {"action":"propose","slot":"tue-1900"},
+  "pl_neg":    {"action":"propose","slot":"tue-1900"},
+  "two":       {"action":"clarify"},
+  "taken":     {"action":"clarify"},
+  "closed":    {"action":"clarify"},
+  "cancel":    {"action":"clarify"},
+  "book":      {"action":"clarify"},
+  "mixed":     {"action":"clarify"},
+  "en_exact2": {"action":"propose","slot":"wed-1800"}
+}

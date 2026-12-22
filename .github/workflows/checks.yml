@@ -1,0 +1,32 @@
+name: Check the booking contract
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check model output rules and replay the recorded trial
+        run: |
+          python3 -m unittest discover -s assistant
+          python3 assistant/evaluate.py
+          python3 assistant/evaluate.py --answers assistant/trial.json
+      - name: Compile and run the Kotlin booking checks
+        run: |
+          kotlinc -version
+          kotlinc shared/src/commonMain/kotlin/lastslot/Booking.kt \
+            shared/src/jvmTest/kotlin/lastslot/BookingChecks.kt \
+            -include-runtime -d lastslot-checks.jar
+          java -jar lastslot-checks.jar
+      - name: Race independent database sessions
+        run: |
+          docker pull postgres:16-alpine
+          python3 database/check.py
