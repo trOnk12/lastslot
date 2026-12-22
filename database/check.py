@@ -71,9 +71,13 @@ class BookingTests(unittest.TestCase):
                 raise RuntimeError(log.read_text()) from err
             raise
         cls.addClassCleanup(run, "pg_ctl", "-D", data, "-m", "fast", "-w", "stop")
-        cls.psql = ["env", "-u", "PGPASSWORD", "-u", "PGHOSTADDR",
+        # Ignore any PG* settings inherited from a development shell.
+        cls.psql = ["env", "-i", f"PATH={os.environ['PATH']}",
                     f"PGPASSFILE={password}", "psql", "-w", "-h", "127.0.0.1",
                     "-p", port, "-U", "postgres", "-d", "postgres"]
+        actual = run(*cls.psql, "-XAt", "-c", "SHOW data_directory")
+        if Path(actual).resolve() != Path(data):
+            raise RuntimeError("Refusing to run outside the disposable cluster")
 
     @classmethod
     def start_container(cls):
