@@ -2,18 +2,26 @@
 
 Two people want Tuesday at 18:00. If Alex's phone loses the reply after the booking commits, which ID will Alex see when the phone retries?
 
-## Run the five tests
+## Run the six tests
 
-From the project root, use Python 3.9+ and Docker with a running Linux engine. Download the official image once if it is missing.
+From the project root, use Python 3.10+ and choose either Docker or local PostgreSQL. With a running Docker engine, download the official Linux image once.
 
 ```sh
 docker pull postgres:16-alpine
 python3 database/check.py
 ```
 
-The test command runs offline. It creates one disposable container, uses its own `psql` over a Unix socket and removes the container after the suite. There are no published ports or host mounts. Local trust authentication is for this isolated container only. No Python packages or host PostgreSQL installation are required.
+The Docker test command runs offline. It creates one disposable container, uses its own `psql` over a Unix socket and removes the container after the suite. There are no published ports or host mounts. Local trust authentication is for this isolated container only. No Python packages or host PostgreSQL installation are required.
 
-The two race tests hold an exclusive lock on the bookings table, start two independent database clients and wait until PostgreSQL reports both waiting on locks. Only then does the test release the gate. The winner can vary. The tests check the results against the row that actually won.
+With a local PostgreSQL installation on Linux or macOS, put `initdb`, `pg_ctl` and `psql` from the same version on PATH. Use a regular non-root user.
+
+```sh
+LASTSLOT_PG=local python3 database/check.py
+```
+
+Local mode creates a temporary cluster on a random loopback port with a generated password. It stops the cluster and deletes the temporary directory after the suite. Both modes use a new cluster. The tests truncate their own two tables between cases.
+
+The two race tests hold an exclusive lock on the bookings table, start two independent database clients and wait until PostgreSQL reports both waiting on locks. Only then does the test release the gate. Both actors deliberately use key `a1` in the competing-actors test. The browser demo uses two different keys. The winner can vary. The tests check the results against the row that actually won.
 
 ## Contract
 

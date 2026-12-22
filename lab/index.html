@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>LastSlot · The lost reply</title>
+  <style>
+    :root {
+      --paper: #f7f7f2;
+      --ink: #172635;
+      --quiet: #536375;
+      --rule: #dce1e2;
+      --blue: #244bde;
+      --soft: #f2f5fc;
+      --mint: #bcf7d9;
+      --gold: #ffda86;
+      --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+    }
+    * { box-sizing: border-box }
+    body {
+      color: var(--ink);
+      background: var(--paper);
+      margin: 0;
+      font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+    button, code { font: inherit }
+    code { font-family: var(--mono); font-size: .93em }
+    button {
+      appearance: none;
+      min-height: 46px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      color: white;
+      background: var(--blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 650;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background-color .15s, transform .15s;
+    }
+    button:hover { background: #193ab3 }
+    button:active { transform: translateY(1px) }
+    button:focus-visible { outline: 3px solid #aa4b00; outline-offset: 4px }
+    button[hidden] { display: none }
+    button.secondary { background: white; color: var(--ink); border-color: #b6c1cf }
+    button.secondary:hover { background: #e7edff; border-color: var(--blue) }
+    h1, h2, h3, p { margin: 0 }
+    svg { flex: none; display: block }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 0 32px }
+    .eyebrow {
+      font: 600 12px/1.4 var(--mono);
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .top, .brand, .hero, .person, .ticket, .slot, .action, .actions, .trace-title {
+      display: flex;
+      align-items: center;
+    }
+    .top, .hero, .ticket, .action, .trace-title { justify-content: space-between }
+    .top { min-height: 82px; border-bottom: 1px solid var(--rule) }
+    .brand { gap: 10px; font-size: 23px; font-weight: 750; letter-spacing: -1px }
+    .brand .eyebrow { border-left: 1px solid #c5cbcd; padding-left: 18px; margin-left: 8px; color: var(--quiet) }
+    #reset { background: transparent; color: var(--quiet); font-size: 14px; padding: 10px 12px; margin-right: -12px }
+    #reset:hover { color: var(--ink); background: #e8ebe6 }
+    .hero { padding: 34px 0 25px; gap: 24px }
+    h1 { font-size: clamp(32px, 4.65vw, 46px); line-height: 1.1; letter-spacing: -.05em }
+    .hero p { color: var(--quiet); margin-top: 9px }
+    .progress { color: var(--blue); min-width: 118px; text-align: right }
+    .bars { display: flex; gap: 5px; margin-top: 9px }
+    .bars span { background: #d8dfe6; height: 5px; flex: 1; border-radius: 5px }
+    .bars .filled { background: var(--blue) }
+    .board {
+      overflow: hidden;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 3px 6px #15243506, 0 12px 26px #15243508, 0 0 0 1px #17263514;
+    }
+    .ticket { color: white; background: var(--ink); overflow: hidden }
+    .slot { gap: 19px; padding: 25px 28px }
+    .cal {
+      width: 58px;
+      height: 58px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      background: #2f4153;
+      color: #dce7ff;
+    }
+    .slot h2 { font-size: 26px; letter-spacing: -.035em; line-height: 1.3 }
+    .slot p { color: #c6d3e2; margin-top: 4px; font-size: 15px }
+    .server {
+      min-width: 31%;
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 22px 30px;
+      position: relative;
+      border-left: 1px dashed #7b8fa6;
+      background: repeating-linear-gradient(120deg, #ffffff04 0 1px, transparent 1px 6px);
+    }
+    .server::before, .server::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      left: -9.5px;
+      top: -9px;
+      background: var(--paper);
+    }
+    .server::after { top: auto; bottom: -9px; background: white }
+    .server .eyebrow { color: #c6d3e2 }
+    #count { line-height: 1.35; font-size: 20px; font-weight: 700; margin-top: 4px; letter-spacing: -.02em }
+    #record { color: var(--mint); font: 14px/1.5 var(--mono) }
+    .devices { display: grid; grid-template-columns: 1fr 1fr }
+    article { padding: 24px 28px 25px }
+    article + article { border-left: 1px solid var(--rule) }
+    .person { gap: 12px; margin-bottom: 19px }
+    .avatar { width: 44px; height: 44px }
+    h3 { font-size: 18px; letter-spacing: -.03em }
+    .caption { color: var(--quiet); font-size: 14px }
+    .status { font-size: 21px; font-weight: 700; letter-spacing: -.03em; line-height: 1.25 }
+    .status[data-tone="wait"] { color: #925300 }
+    .status[data-tone="ok"] { color: #00684a }
+    .status[data-tone="error"] { color: #a32d28 }
+    article p { color: var(--quiet); margin-top: 5px; font-size: 15px }
+    .action { background: var(--soft); padding: 21px 28px; gap: 20px; border-top: 1px solid var(--rule) }
+    .action h2 { font-size: 18px; letter-spacing: -.02em }
+    .action p { font-size: 15px; color: #475872; margin-top: 4px; max-width: 58ch }
+    .actions { gap: 8px; flex-shrink: 0 }
+    .action.choice { align-items: flex-start; flex-direction: column; gap: 14px }
+    .action.choice p { max-width: none }
+    .trace { margin: 30px 0 0 }
+    .trace-title { gap: 14px; align-items: baseline; margin-bottom: 10px }
+    .trace-title h2 { font-size: 21px; letter-spacing: -.035em }
+    .path { font: 14px var(--mono) }
+    .path strong { color: #16614e }
+    table { text-align: left; width: 100%; border-collapse: collapse; font-size: 15px }
+    th, td { padding: 11px 9px; border-bottom: 1px solid var(--rule) }
+    th { font-size: 13px; font-weight: 600; color: var(--quiet); border-top: 1px solid var(--rule) }
+    th:first-child, td:first-child { padding-left: 0 }
+    th:last-child, td:last-child { padding-right: 0 }
+    td:first-child { width: 15%; font-weight: 600 }
+    td:nth-child(2) { width: 23% }
+    td:nth-child(3) { width: 34% }
+    td.empty { color: var(--quiet); text-align: center; padding: 18px 0; font-size: 14px; font-weight: 400 }
+    .success { color: #00684a }
+    .conflict { color: #9c2c27 }
+    .key-note { margin-top: 14px; color: var(--quiet); font-size: 14px }
+    footer { padding: 24px 0 32px; color: var(--quiet); font-size: 13px; display: flex; gap: 8px; align-items: center }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+    @media (max-width: 760px) {
+      .wrap { padding: 0 20px }
+      .hero { padding: 24px 0 20px; gap: 16px }
+      .hero p { font-size: 15px }
+      .slot, .server, article, .action { padding: 20px }
+      .action, .action.choice { align-items: stretch; flex-direction: column; gap: 14px }
+      .actions button { flex: 1 }
+      .cal { width: 44px; height: 44px }
+      .ticket h2 { font-size: 22px }
+      .progress { min-width: 92px }
+    }
+    @media (max-width: 580px) {
+      .wrap { padding: 0 16px }
+      .brand { font-size: 21px; gap: 7px }
+      .brand svg { width: 30px; height: 30px }
+      .brand .eyebrow { display: none }
+      .top { min-height: 61px }
+      .hero { flex-direction: column-reverse; align-items: stretch; gap: 11px; padding: 17px 0 }
+      .progress { display: flex; align-items: center; gap: 10px; font-size: 11px }
+      .bars { width: 80px; margin: 0 }
+      .hero p { margin-top: 6px; font-size: 14px }
+      h1 { font-size: clamp(25px, 7.7vw, 36px) }
+      .board { border-radius: 15px }
+      .slot, .server { padding: 17px 15px }
+      .slot h2 { font-size: 18px }
+      .slot p { font-size: 13px }
+      .slot code { display: block }
+      .slot .dot, .cal { display: none }
+      .server { min-width: 41% }
+      .server .eyebrow { font-size: 10px }
+      #count { font-size: 16px }
+      #record { font-size: 13px }
+      article { padding: 16px 14px }
+      .person { gap: 8px; margin-bottom: 13px }
+      .avatar { width: 33px; height: 33px }
+      h3 { font-size: 16px }
+      .caption { font-size: 12px }
+      .status { font-size: 18px }
+      article p { font-size: 14px; line-height: 1.35 }
+      .action { padding: 16px 15px }
+      .action h2 { font-size: 17px }
+      .action p { font-size: 14px }
+      .actions { flex-direction: column; align-items: stretch }
+      .trace { margin-top: 23px }
+      .trace-title h2 { font-size: 18px }
+      .path { font-size: 12px }
+      thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+      table, tbody { display: block }
+      tbody { border-top: 1px solid var(--rule) }
+      tbody tr { display: grid; grid-template-columns: 42% 58%; border-bottom: 1px solid var(--rule); padding: 9px 0; font-size: 14px }
+      tbody td:nth-child(n) { width: auto; border: 0; padding: 0 }
+      td:nth-child(2) { grid-row: 2; font-size: 13px; color: var(--quiet) }
+      td:nth-child(2)::before { content: "Key " }
+      td.empty { grid-column: 1 / -1 }
+      .key-note { font-size: 13px }
+    }
+    @media (max-width: 370px) {
+      .wrap { padding: 0 12px }
+      .slot, .server, article { padding: 14px 10px }
+      .avatar { width: 29px; height: 29px }
+      .status { font-size: 16px }
+      .ticket h2 { font-size: 16px }
+      .caption { font-size: 11px }
+      .path { font-size: 11px }
+    }
+    /* Older embedded browsers can support grid gaps but ignore flex gaps. */
+    @supports not (aspect-ratio: 1) {
+      .brand svg, #reset svg, footer svg { margin-right: 8px }
+      .bars span + span { margin-left: 5px }
+      .cal { margin-right: 19px }
+      .avatar { margin-right: 10px }
+      .action .actions { margin-left: 16px }
+      .action.choice .actions { margin: 14px 0 0 }
+      #secondary { margin-left: 8px }
+      @media (max-width: 760px) {
+        .action .actions { margin: 14px 0 0 }
+      }
+      @media (max-width: 580px) {
+        .progress { margin-bottom: 11px }
+        .bars { margin-left: 10px }
+        #secondary { margin: 8px 0 0 }
+      }
+    }
+    @media (prefers-reduced-motion: reduce) { button { transition: none } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36">
+          <rect x="3" y="5" width="24" height="28" rx="6" fill="#94a9ff" transform="rotate(-10 15 19)"/>
+          <path fill="#244bde" d="M12 3h16a5 5 0 0 1 5 5v6a3 3 0 0 0 0 6v6a5 5 0 0 1-5 5H12a5 5 0 0 1-5-5v-6a3 3 0 0 0 0-6V8a5 5 0 0 1 5-5Z"/>
+          <path d="m14 17 4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        LastSlot <span class="eyebrow">Reliability lab</span>
+      </div>
+      <button id="reset" type="button">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 3v5h5"/><path d="M3.3 7.6a7 7 0 1 1 .2 5.3"/>
+        </svg>
+        Reset
+      </button>
+    </header>
+    <main>
+      <div class="hero">
+        <div>
+          <h1>Did my booking go through?</h1>
+          <p>Two students want the last lesson. Alex’s connection drops at the worst moment.</p>
+        </div>
+        <div class="progress eyebrow">
+          <span id="step">Step 1 of 3</span>
+          <div class="bars" aria-hidden="true"><span class="filled"></span><span></span><span></span></div>
+        </div>
+      </div>
+      <section class="board" aria-labelledby="slot-title">
+        <div class="ticket">
+          <div class="slot">
+            <div class="cal">
+              <svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="5" width="24" height="22" rx="5"/><path d="M3 12h24M9 3v5m12-5v5M10 19l3 3 6-6"/>
+              </svg>
+            </div>
+            <div>
+              <h2 id="slot-title">Tuesday, 18:00</h2>
+              <p>1:1 maths lesson <span class="dot">·</span> <code>tue-1800</code></p>
+            </div>
+          </div>
+          <div class="server">
+            <div class="eyebrow">On the server</div>
+            <div id="count">0 bookings</div>
+            <div id="record">Available</div>
+          </div>
+        </div>
+        <div class="devices">
+          <article>
+            <div class="person">
+              <svg class="avatar" aria-hidden="true" viewBox="0 0 48 48">
+                <circle cx="24" cy="24" r="24" fill="#cfdcff"/>
+                <path d="M8 41q15-18 32 0a24 24 0 0 1-32 0" fill="#244bde"/>
+                <rect x="14" y="11" width="21" height="24" rx="10" fill="#ffcc9e"/>
+                <path d="M12 23C6 3 38 1 36 20q-7 0-13-6-2 5-11 9" fill="#29344d"/>
+                <path d="M20 22v1m9-1v1m-7 4q3 3 6 0" stroke="#29344d" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+              </svg>
+              <div><h3>Alex</h3><div class="caption">Mobile app</div></div>
+            </div>
+            <div class="status" id="alex-status">Ready to book</div>
+            <p id="alex-note">The app shows one open slot.</p>
+          </article>
+          <article>
+            <div class="person">
+              <svg class="avatar" aria-hidden="true" viewBox="0 0 48 48">
+                <circle cx="24" cy="24" r="24" fill="#ffdfab"/>
+                <path d="M8 41q15-18 32 0a24 24 0 0 1-32 0" fill="#31755e"/>
+                <path d="M15 31q-11-3-5-13-2-8 6-8 4-9 13-3 10-2 10 8 7 10-4 16" fill="#462e36"/>
+                <rect x="14" y="11" width="21" height="24" rx="10" fill="#d78a60"/>
+                <path d="M12 18q-1-10 14-9 11 0 10 11-2 1-6-5-1 5-10 2-4 5-8 1" fill="#462e36"/>
+                <path d="M20 22v1m9-1v1m-7 4q3 3 6 0" stroke="#382733" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+              </svg>
+              <div><h3>Sam</h3><div class="caption">AI assistant</div></div>
+            </div>
+            <div class="status" id="sam-status">Needs approval</div>
+            <p id="sam-note">The assistant has drafted a request.</p>
+          </article>
+        </div>
+        <div class="action" id="action">
+          <div>
+            <h2 id="prompt">Book as Alex, then lose the reply</h2>
+            <p id="detail">The server will save the booking before the connection drops.</p>
+          </div>
+          <div class="actions">
+            <button type="button" id="primary">Book as Alex</button>
+            <button type="button" id="secondary" class="secondary" hidden>Use a new key</button>
+          </div>
+        </div>
+      </section>
+      <section class="trace" aria-labelledby="trace-title">
+        <div class="trace-title">
+          <h2 id="trace-title">Request trace</h2>
+          <div class="path"><strong>POST</strong> /bookings</div>
+        </div>
+        <table aria-label="Requests for slot tue-1800">
+          <thead>
+            <tr><th scope="col">Actor</th><th scope="col"><code>Idempotency-Key</code></th><th scope="col">Server response</th><th scope="col">Device outcome</th></tr>
+          </thead>
+          <tbody id="trace"><tr><td class="empty" colspan="4">No requests yet. Book as Alex to begin.</td></tr></tbody>
+        </table>
+        <p class="key-note">The server stores each <code>Idempotency-Key</code> per actor. Repeating the same request with the same key returns the original response.</p>
+      </section>
+      <p class="sr-only" id="announcement" role="status" aria-atomic="true"></p>
+    </main>
+    <footer>
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <circle cx="10" cy="10" r="8"/><path d="M10 9v5m0-9v.5"/>
+      </svg>
+      Deterministic simulation. No live backend or AI.
+    </footer>
+  </div>
+  <script>
+    "use strict";
+    const byId = id => document.getElementById(id);
+    const primary = byId("primary");
+    const secondary = byId("secondary");
+
+    // Every request in this experiment has the same body, { slot: "tue-1800" }.
+    // The slot constraint and the replay cache serve two different purposes.
+    function runScenario(requests) {
+      let booking = null;
+      const replies = new Map();
+      const trace = [];
+      for (const { actor, key, lost } of requests) {
+        const scope = actor + "/" + key;
+        const replay = replies.has(scope);
+        if (!replay) {
+          if (booking) {
+            replies.set(scope, { status: 409, code: "SLOT_TAKEN" });
+          } else {
+            booking = { id: "b1", slot: "tue-1800", actor };
+            replies.set(scope, { status: 201, id: booking.id });
+          }
+        }
+        const response = replies.get(scope);
+        trace.push({ actor, key, replay, response, received: lost ? null : response });
+      }
+      return { booking, trace };
+    }
+
+    const book = { actor: "Alex", key: "a1", lost: true };
+    const approved = { actor: "Sam", key: "s1" };
+    const retry = key => ({ actor: "Alex", key });
+    const firstTwo = [book, approved];
+
+    // Comparing the endings re-runs the first two requests from the same
+    // starting state. Each history has exactly one retry.
+    function showTrace(trace) {
+      const body = byId("trace");
+      body.textContent = "";
+      if (!trace.length) {
+        const cell = body.insertRow().insertCell();
+        cell.colSpan = 4;
+        cell.className = "empty";
+        cell.textContent = "No requests yet. Book as Alex to begin.";
+        return;
+      }
+      for (const { actor, key, response, received, replay } of trace) {
+        const row = body.insertRow();
+        row.insertCell().textContent = actor;
+        row.insertCell().appendChild(document.createElement("code")).textContent = key;
+        const status = row.insertCell().appendChild(document.createElement("code"));
+        status.className = response.status === 201 ? "success" : "conflict";
+        status.textContent = response.status === 201
+          ? "201 Created · " + response.id
+          : response.status + " " + response.code;
+        const outcome = row.insertCell();
+        if (!received) outcome.textContent = "Reply lost";
+        else if (replay) outcome.textContent = "Receipt recovered";
+        else outcome.textContent = "Conflict received";
+      }
+    }
+
+    function setDevice(actor, title, note, tone = "") {
+      const status = byId(actor + "-status");
+      status.textContent = title;
+      status.dataset.tone = tone;
+      byId(actor + "-note").textContent = note;
+    }
+
+    function setButton(button, label, next) {
+      button.textContent = label;
+      button.onclick = () => render(next);
+    }
+
+    function render(requests, announce = true) {
+      const { booking, trace } = runScenario(requests);
+      const n = trace.length;
+      const recovered = n === 3 && trace[2].received.status === 201;
+      const focusPrimary = document.activeElement === secondary || document.activeElement === byId("reset");
+      byId("step").textContent = n === 3 ? "Complete" : "Step " + (n + 1) + " of 3";
+      document.querySelectorAll(".bars span").forEach((bar, i) => bar.classList.toggle("filled", i <= n));
+      byId("count").textContent = booking ? "1 booking" : "0 bookings";
+      byId("record").textContent = booking ? booking.actor + " · " + booking.id : "Available";
+
+      if (!n) setDevice("alex", "Ready to book", "The app shows one open slot.");
+      else if (n < 3) setDevice("alex", "Unknown", "No reply arrived. The app can’t tell if the booking succeeded.", "wait");
+      else if (recovered) setDevice("alex", "Confirmed", "Alex has the original receipt for booking b1.", "ok");
+      else setDevice("alex", "Slot taken", "The new request failed. The original booking is still unconfirmed on this device.", "error");
+
+      if (n < 2) setDevice("sam", "Needs approval", "The assistant has drafted a request.");
+      else setDevice("sam", "Slot taken", "The assistant reports a conflict. Sam has no booking.", "error");
+
+      const title = byId("prompt");
+      const detail = byId("detail");
+      byId("action").classList.toggle("choice", n === 2);
+      secondary.hidden = n !== 2;
+      if (n === 0) {
+        title.textContent = "Book as Alex, then lose the reply";
+        detail.textContent = "The server will save the booking before the connection drops.";
+        setButton(primary, "Book as Alex", [book]);
+      } else if (n === 1) {
+        title.textContent = "Sam wants the same lesson";
+        detail.textContent = "Alex’s booking is saved. Act as Sam and explicitly approve sending the assistant’s request with key s1.";
+        setButton(primary, "Approve Sam’s request", firstTwo);
+      } else if (n === 2) {
+        title.textContent = "Alex reconnects. How should the app retry?";
+        detail.textContent = "The first request used key a1. Keep the lesson and the student the same, then choose a key.";
+        setButton(primary, "Reuse original key a1", [...firstTwo, retry("a1")]);
+        setButton(secondary, "Use new key a2", [...firstTwo, retry("a2")]);
+      } else if (recovered) {
+        title.textContent = "Same key, same receipt";
+        detail.textContent = "The server replayed the original 201 response for a1. Alex recovered b1. Compare by rerunning the last step with a new key.";
+        setButton(primary, "Compare with a2", [...firstTwo, retry("a2")]);
+      } else {
+        title.textContent = "A new key creates a new request";
+        detail.textContent = "The 409 is correct for a2 but tells Alex nothing about a1. The slot is taken by Alex’s own booking. Rerun the last step with a1.";
+        setButton(primary, "Compare with a1", [...firstTwo, retry("a1")]);
+      }
+      showTrace(trace);
+      if (focusPrimary) primary.focus({ preventScroll: true });
+      if (announce) {
+        byId("announcement").textContent = [
+          byId("step").textContent, byId("count").textContent, byId("record").textContent,
+          "Alex. " + byId("alex-status").textContent, "Sam. " + byId("sam-status").textContent,
+          title.textContent, detail.textContent
+        ].join(". ");
+      }
+    }
+
+    byId("reset").onclick = () => render([]);
+    render([], false);
+  </script>
+</body>
+</html>
