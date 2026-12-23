@@ -1,13 +1,13 @@
 # What has actually run?
 
-These checks cover separate components. There is no end-to-end network test yet.
+These are optional reference experiments on the main branch. They do not measure a learner’s implementation. These checks cover separate components. There is no end-to-end network test yet.
 
 | Experiment | Observation on 22 December 2026 | Remaining gap |
 | --- | --- | --- |
 | [Browser lab](../lab/index.html) | Checked both endings, compare, reset and approval order with a local script. Inspected narrow and wide layouts in an embedded Chromium renderer. | No device or screen reader test. The network failure is simulated. |
 | [Kotlin](../shared/README.md) | Three check groups passed on Kotlin/JVM 2.1.20 with Java 21. | The checks inject replies. Process death and persistent writes still need a device test. |
 | [PostgreSQL](../database/README.md) | Six tests passed in local mode on PostgreSQL 17.12. Two race tests block separate sessions before releasing them together. | The Docker path and HTTP transport have not been verified. |
-| [Assistant](../assistant/README.md) | Four unit tests passed. The literal matcher got 9 of 12. A recorded agent response got 12 of 12. | Small development set, one trial, no unseen benchmark or live model integration. |
+| [Assistant](../assistant/README.md) | Four unit tests passed. The literal matcher got 9 of 12. A recorded agent response got 12 of 12. | Descriptive case IDs leaked hints. An always-ask answer can pass the CLI. See [limitations](../assistant/README.md#known-limitations-to-reproduce). |
 
 The initial implementation, test design, review and documentation were AI-assisted. The local results above were obtained by running the checks during setup. They do not represent independent human review. The [GitHub workflow](../.github/workflows/checks.yml) is manually triggered. It uses no model credentials. Local results and hosted checks are tracked separately.
 

@@ -1,6 +1,8 @@
 # Working in LastSlot
 
-Start with README.md and the issue. Read the relevant module README and docs/verification.md before changing behaviour. Describe uncertainty and propose a failing example first.
+Learners start on the from-scratch branch. For a learning request, default to questions, review and one hint at a time. Leave implementation, tests and commits to the learner unless explicitly delegated. Never load the worked examples into a coaching session without a request to compare.
+
+For maintenance on main, start with README.md and the issue. Read the relevant module README and docs/verification.md before changing behaviour. Describe uncertainty and propose a failing example first.
 
 ## Invariants
 

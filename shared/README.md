@@ -1,5 +1,7 @@
 # Did the booking go through?
 
+Optional worked example · [Retry identity](https://pachulski.dev/course/system-design/04-retry-identity) · [When the process is gone](https://pachulski.dev/course/android/22-when-the-process-is-gone) · [Build your own model](../docs/weeks/01-backend.md#week-01)
+
 Alex taps **Book**. The server commits the booking, then the reply disappears. The phone should say **Checking your booking**. A timeout alone cannot tell Alex whether the lesson is theirs.
 
 ## Run the checks

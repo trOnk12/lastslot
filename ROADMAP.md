@@ -1,112 +1,79 @@
-# LastSlot in 24 weeks
+# LastSlot · 120 days of engineering
 
-**Can you tell a learner whether Tuesday’s lesson is theirs after the phone dies?** Start with [the three-click lab](lab/index.html). Over six four-week blocks, replace its assumptions with code that can fail in the same ways a real booking system can.
+**Start in [the from-scratch branch](https://github.com/trOnk12/lastslot/tree/from-scratch).** There is no application code there. Your job is to build a booking system that can explain what happened when a customer never received an answer.
 
-This is a build plan. [The verification log](docs/verification.md) lists the evidence available so far. Budget roughly **6–10 hours per week**. Some weeks may take longer, especially native iOS work and deployment. Stretch a block if needed. Keep the demo runnable at the end of each session.
+This is a full-time practice plan for an experienced mobile developer learning backend ownership. It assumes Kotlin, Git and familiarity with Android. It teaches the backend from a first transaction. Each week has five working days. Each block ends with an independently reproducible assessment. **24 weeks × 5 days × 8 hours = 960 planned hours.** Log actual work and outcomes separately.
 
-[1 · Backend](#1-backend) · [2 · Android](#2-android) · [3 · KMP](#3-kmp) · [4 · Delivery](#4-delivery) · [5 · AI](#5-ai) · [6 · Operations](#6-operations)
+[First day](https://github.com/trOnk12/lastslot/issues/1) · [Assessments](docs/assessments.md) · [Working with an AI reviewer](docs/ai-workflow.md) · [Review findings](docs/review.md)
 
-## How to follow along
+## Before the first session
 
-1. **Predict.** Draw the phone, API and database. Mark the exact point where the connection fails. Write down what each knows.
-2. **Build.** Choose one row below. Work on one observable behaviour in a branch. Add a failing test or measure the baseline first.
-3. **Use an agent.** Give it the problem, constraints and acceptance test. Ask for a counterexample before a patch. Review the diff, run the checks and keep one example of a decision you made. See [the AI workflow](docs/ai-workflow.md).
-4. **Explain.** Close the editor. Take two minutes to explain the trade-off in your own words. Record a 60–90 second demo or add a short result to the PR. Include the commit and a command someone else can run.
+- **On a phone** open the [brief](https://github.com/trOnk12/lastslot/tree/from-scratch) and write two histories of the same missing reply. Try it without hints. The first exercise is reasoning. The programming work needs a development environment.
+- **Week 01** use [Git](https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository), [JDK 21](https://adoptium.net/installation/) and [the Kotlin CLI](https://kotlinlang.org/docs/command-line.html) or [Gradle with Kotlin](https://kotlinlang.org/docs/gradle-configure-project.html). Write the first tests and implementation yourself. Use [feature branches and pull requests](https://docs.github.com/en/get-started/using-github/github-flow) against your own integration branch.
+- **Week 02** add [PostgreSQL](https://www.postgresql.org/docs/17/tutorial-install.html) and [Docker](https://docs.docker.com/get-docker/) for container integration tests. A disposable local database is useful for SQL practice. Record any unrun container scenarios.
+- **Week 04** install [Android Studio](https://developer.android.com/studio/install). Prepare an emulator or device. A Mac and Xcode are needed only for the iOS path. Desktop is the alternate second target.
+- **Week 17** choose your own evaluator language. [Python](https://www.python.org/downloads/) is sufficient. The deterministic exercises require no paid model, production account or cloud spend.
 
-If you have only an hour, reproduce a failure and leave a failing test on your branch. If AI finishes the patch quickly, change the order of events, inject another failure or ask a peer to challenge the design. Move on when you can predict and explain the result.
+## A working day
 
-## 1. Backend
+| Time | Assignment |
+| --- | --- |
+| 1 h | Work independently. Predict the result, practise one fundamental and write a falsifiable acceptance check. |
+| 3 h | Write the smallest implementation and its tests. Keep ownership of the key decision. |
+| 2 h | Integrate it. Change timing, inject a fault or reproduce a stale-client bug. Capture an observable result. |
+| 1 h | Review the diff yourself, then ask a peer or agent for a counterexample. Verify the review. |
+| 1 h | Fix the highest-impact finding, document a trade-off or use this as a buffer. Finish with one reproducible command or device procedure. |
 
-**Goal** — One real request from a client to PostgreSQL, with a repeatable demonstration of the difference between a lost reply and a failed transaction.
+Take breaks outside these working blocks. Keep two days each week free. Treat the hours as capacity. Spend extra time on the failing behaviour before adding another feature. The five daily tasks inside each week are checkboxes you can copy into your own issue. A checked box means you can show the evidence.
 
-| Week | Build | Evidence to keep |
+## Choose a week
+
+Open a week for its daily assignments, worked reading, implementation references, failure case, acceptance checks and AI review exercise. Each **Start here** section begins with a relevant lesson on pachulski.dev. Predict the answer before opening it. Consult the other linked guides when you reach that part of the task.
+
+| Week | Days | What must work by Friday |
 | --- | --- | --- |
-| 01 | [Break a retry and guard account changes](https://github.com/trOnk12/lastslot/issues/1). Run the existing SQL, Kotlin and assistant checks. Switch accounts with work still pending. | A failing test, a small fix and a trace that shows Sam cannot send Alex’s saved command. |
-| 02 | [Put Spring Boot in front of PostgreSQL](https://github.com/trOnk12/lastslot/issues/2). Use Kotlin, JDBC, Flyway, a Gradle wrapper, OpenAPI and Testcontainers. Keep test users local. | Race 20 different commands, then 20 copies of one. Compare HTTP results, distinct IDs and committed rows. |
-| 03 | [Drop the reply after commit](https://github.com/trOnk12/lastslot/issues/3). Add a test transport that can close the connection. Compare with rollback before commit. | A short video with the same timeout and two different outcomes. Include a test that would fail if the server issued a fresh booking on replay. |
-| 04 | Add a bookable slot catalogue, one accessible Compose screen and a thin client. Use a central time zone for this first schedule. Keep the local demo reproducible with one command. | Someone can launch the demo, race the phone with a second client and see the winner. Publish request examples and a versioned API contract. |
+| [01](docs/weeks/01-backend.md#week-01) | 001–005 | Write your own Kotlin model. Switch users with a booking still pending. |
+| [02](docs/weeks/01-backend.md#week-02) | 006–010 | Race real Spring Boot requests against one PostgreSQL database. |
+| [03](docs/weeks/01-backend.md#week-03) | 011–015 | Recover from a lost reply. Prove what changes after rollback. |
+| [04](docs/weeks/01-backend.md#week-04) | 016–020 | Connect the first Compose client to dated slots. **Assessment 1** |
+| [05](docs/weeks/02-android.md#week-05) | 021–025 | Survive actual process death with a persisted Room queue. |
+| [06](docs/weeks/02-android.md#week-06) | 026–030 | Coordinate manual retry, WorkManager, cancellation and abandoned work. |
+| [07](docs/weeks/02-android.md#week-07) | 031–035 | Ship the history endpoint and a paged cache that survives a stale refresh. |
+| [08](docs/weeks/02-android.md#week-08) | 036–040 | Show TalkBack recovery and test UI behaviour. **Assessment 2** |
+| [09](docs/weeks/03-kmp.md#week-09) | 041–045 | Move shared code to KMP. Verify tests on two targets. |
+| [10](docs/weeks/03-kmp.md#week-10) | 046–050 | Race two actual clients and detach an observer mid-request. |
+| [11](docs/weeks/03-kmp.md#week-11) | 051–055 | Cancel and rebook without stale receipts reviving a lesson. |
+| [12](docs/weeks/03-kmp.md#week-12) | 056–060 | Reschedule atomically across competing requests and clock changes. **Assessment 3** |
+| [13](docs/weeks/04-delivery.md#week-13) | 061–065 | Implement login, workspace isolation and safe replay after account changes. |
+| [14](docs/weeks/04-delivery.md#week-14) | 066–070 | Recover a worker that died after a provider accepted a notification. |
+| [15](docs/weeks/04-delivery.md#week-15) | 071–075 | Rebuild a Java consumer’s projection from retained events. |
+| [16](docs/weeks/04-delivery.md#week-16) | 076–080 | Exercise CI, migration and binary rollback. **Assessment 4** |
+| [17](docs/weeks/05-ai.md#week-17) | 081–085 | Create a bilingual evaluation with a genuinely separate test set. |
+| [18](docs/weeks/05-ai.md#week-18) | 086–090 | Measure the model against rules and preserve manual fallback. |
+| [19](docs/weeks/05-ai.md#week-19) | 091–095 | Bind human approval to an exact, current offer. |
+| [20](docs/weeks/05-ai.md#week-20) | 096–100 | Diagnose an incident through a read-only MCP tool. **Assessment 5** |
+| [21](docs/weeks/06-operations.md#week-21) | 101–105 | Follow a booking through traces, metrics and an alert. |
+| [22](docs/weeks/06-operations.md#week-22) | 106–110 | Measure capacity without counting fast failures as successes. |
+| [23](docs/weeks/06-operations.md#week-23) | 111–115 | Restore an isolated backup and measure what was lost. |
+| [24](docs/weeks/06-operations.md#week-24) | 116–120 | Observe a user, fix a problem and hand off a release. **Assessment 6** |
 
-**Review question** — Why does a unique index stop a second winner without telling Alex which request won? Explain what happens when two service replicas handle the same key.
+## Keep the first hour difficult
 
-**Read while building** — [PostgreSQL isolation](https://www.postgresql.org/docs/current/transaction-iso.html) and [Spring Boot with Testcontainers](https://docs.spring.io/spring-boot/reference/testing/testcontainers.html).
+Practise the current problem on paper, then implement a tiny version without AI. State time and space costs. On Fridays defend a design decision without notes. Use [MIT 6.006 lecture notes](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/) and [Kotlin collection behaviour](https://kotlinlang.org/docs/collections-overview.html) as recurring references.
 
-## 2. Android
+| Block | Independent challenge |
+| --- | --- |
+| 1 | Compare a linear scan with a map keyed by actor and intent. Demonstrate why [concurrent increments](https://pachulski.dev/course/jvm/04-shared-counter) can still lose work. |
+| 2 | Design a queue for the next due retry. Explain when [a priority queue](https://pachulski.dev/course/jvm/chapter-choose-a-data-structure-for-pending-work) helps and what it cannot persist. |
+| 3 | Merge two sorted booking histories with ties. State how [cursor ordering](https://pachulski.dev/course/system-design/05-history) changes your algorithm. |
+| 4 | Detect missing event versions using a set and an ordered buffer. Bound memory when [a gap never closes](https://pachulski.dev/course/system-design/chapter-rebuild-a-concert-seating-map-from-reservation-events). |
+| 5 | Write a table-driven scorer and [property tests](https://pachulski.dev/course/testing/02-property-based-testing). Permuting case order must preserve the outcome. |
+| 6 | Use [a query plan](https://www.postgresql.org/docs/17/using-explain.html) and [window functions](https://www.postgresql.org/docs/17/tutorial-window.html) to explain the slowest requests. Compare wait time with service time. |
 
-**Goal** — Recover from real process death with a UI that communicates uncertainty clearly.
+## If the schedule slips
 
-| Week | Build | Evidence to keep |
-| --- | --- | --- |
-| 05 | Use Room to persist the command before network I/O. Restore it through a ViewModel and StateFlow. Keep credentials outside the queued payload. | Kill the app before send and after commit. Reopen it and inspect the same key. Verify a failed local write prevents transmission. |
-| 06 | Give WorkManager and manual retry the same queue. Make ownership atomic. Bound transient retries with backoff and jitter. Handle cancellation, throttling and expired sessions separately. | Reconnect while tapping retry. Show one final result. Test that 409 and 422 stop retries and cancellation propagates. |
-| 07 | Add booking history with stable cursor pagination. Refresh the first page while a second booking arrives. Exercise Room transactions and Paging 3 with RemoteMediator. | Tests for duplicate timestamps, a stale page and a refresh after process death. Explain the secondary sort key. |
-| 08 | Test Compose semantics, TalkBack focus, large text, switch access and recovery announcements. Measure startup or list performance on a named device. | A device recording showing uncertainty, conflict and success without relying on colour. Keep manual accessibility findings separate from automated results. |
+Keep the core walkthrough, its negative control and the review. Defer items marked **Further work** first. When a prerequisite is missing, use a small fixture and explicitly leave integration open. Repeat a failed assessment before calling the release complete. Billing limits, missing hardware or a missing reviewer belong in the evidence log.
 
-**Review question** — What survives rotation, process death, logout and a reinstall? Identify which component has authority to recover each state.
+## Months 7–12
 
-**Read while building** — [Offline-first Android](https://developer.android.com/topic/architecture/data-layer/offline-first), [Compose tests](https://developer.android.com/develop/ui/compose/testing) and [accessibility checks](https://developer.android.com/guide/topics/ui/accessibility/testing).
-
-## 3. KMP
-
-**Goal** — Two clients use the same booking rules and recover from stale state. Choose Android plus iOS when a Mac and Xcode are available. Otherwise start with a JVM desktop tutor console and keep iOS validation explicitly open.
-
-| Week | Build | Evidence to keep |
-| --- | --- | --- |
-| 09 | Move the reducer into a Gradle KMP module. Move rules into common tests. Build a Ktor client with typed responses and injected clock and storage interfaces. | Run common tests on two targets. List which APIs still belong to Android and why. |
-| 10 | Build the tutor console or a small SwiftUI client. Expose predictable state and lifecycle cancellation at its platform boundary. | Start the same action on both clients. Show the winning ID, a conflict on the other client and no stale view updates after navigation. |
-| 11 | Give bookings a version. Model cancellation and release of availability separately from original receipts. Add a change cursor and deletion records. | Replay a previously successful booking after cancellation. The receipt is historical. The current schedule stays cancelled until a new booking wins. |
-| 12 | Add rescheduling as a single transaction. Order locks consistently. Handle ambiguous local times and concurrent changes. | Race two moves into one open slot. The loser keeps their old lesson. Test both a skipped and a repeated hour in Europe/Warsaw. |
-
-**Review question** — Which parts can be shared safely when a platform pauses the app halfway through a network operation? Explain where the data model ends and presentation begins.
-
-**Read while building** — [Sharing Kotlin code across platforms](https://kotlinlang.org/docs/multiplatform/multiplatform-share-on-platforms.html).
-
-## 4. Delivery
-
-**Goal** — Give users control of their data and keep notification failures from changing booking outcomes.
-
-| Week | Build | Evidence to keep |
-| --- | --- | --- |
-| 13 | Replace local identities with an established OIDC provider and native authorization code flow with PKCE. Bind every command and receipt to an authenticated user and tutor workspace. | A role matrix and tests for another user’s receipt, expired access, logout mid-retry and a wrong workspace. Check logs for personal data and tokens. |
-| 14 | Store an outbox event with the booking. Add a worker and a fake notification provider. Use stable event IDs and test provider deduplication. | Crash after the provider accepts a send and before the worker records success. Show why a provider without deduplication can still send twice. |
-| 15 | Add a Java consumer of the event contract. Handle redelivery, poison events and out-of-order arrivals. Start with a local queue. Try Kafka only if independent replay would help. | Rebuild a read model from an event log. Compare it with the authoritative state after duplicates, missing events and restarts. |
-| 16 | Add a local identity provider profile, a repeatable migration path and an automated pipeline for builds, tests and a deployable container. Include rollback instructions. | Install an older version, upgrade with existing bookings, then run the previous app against the expanded schema. Keep the checks and release notes. |
-
-**Review question** — If the booking commits and notification delivery stops for a day, what can customers see? Describe the recovery procedure and the limits of your delivery guarantee.
-
-**Read while building** — [OAuth for native apps](https://www.rfc-editor.org/rfc/rfc8252.html).
-
-## 5. AI
-
-**Goal** — Decide with evidence whether an assistant improves scheduling. AI-assisted implementation and review have been part of every week. This block tests AI inside the product.
-
-| Week | Build | Evidence to keep |
-| --- | --- | --- |
-| 17 | Grow the [bilingual evaluation](assistant/README.md) to at least 60 synthetic cases. Write rules for corrections, ambiguity, time zones and cancellations. Freeze a separate unseen set before prompt changes. | Show accuracy by category, avoidable questions, wrong proposals and invalid outputs. Compare against an improved parser and always asking. |
-| 18 | Add one replaceable model adapter behind a feature flag. Use a typed proposal, a timeout, a spend limit and a manual fallback. Keep a deterministic fake for CI. | Record the model and prompt versions, repeats, latency, cost and errors on the holdout. Show what happens during an outage. |
-| 19 | Give an agent a read-only availability tool with a narrow scope. Test stale snapshots and untrusted text. Bind user approval to the exact proposed slot, account and expiry. | Change the requested time after approval, then consume the original slot elsewhere. Neither path may silently book a substitute. |
-| 20 | Build a local, read-only MCP tool for synthetic failure traces. Ask a coding agent to turn a trace into a regression test. Keep its credentials separate from the booking service. | Publish a trace, a diagnosis, the test and your review. Check that the generated test actually fails against a known bad revision. |
-
-**Review question** — What should stay deterministic even if the model reaches 100% on your examples? Identify a measurable threshold at which you would disable the model.
-
-## 6. Operations
-
-**Goal** — Operate the service long enough to make decisions based on observed failures and user feedback.
-
-| Week | Build | Evidence to keep |
-| --- | --- | --- |
-| 21 | Link mobile attempts, HTTP spans, database work and worker delivery. Use OpenTelemetry and a small dashboard for unknown outcomes, recovery time and oldest pending event. | Trace one lost reply through recovery using synthetic IDs. Show which correlations are safe to log. Write a one-page runbook. |
-| 22 | Load test one popular time and a spread of ordinary bookings. Check query plans, pool saturation, lock waits and p95 latency. Repeat after changing one variable. | Publish the workload, environment, raw counts and before/after numbers. Record correctness under load alongside speed. |
-| 23 | Deploy a small staging environment with reproducible infrastructure. Use a local environment if cost is a concern. Restore an encrypted backup into an isolated copy. Rehearse a bad rollout. | Record actual recovery time, the last recoverable booking and a rollback drill. Label local and cloud results precisely. |
-| 24 | Invite a tutor to try synthetic bookings. Observe one task without coaching. Fix the biggest friction point. Review data retention and access before using any real data. | A release, anonymised feedback with permission, one measured improvement, a short architecture walkthrough and an honest list of limitations. |
-
-**Review question** — Which alarm would detect that people are seeing “unknown” for ten minutes while every server dashboard is green?
-
-**Read while building** — [OpenTelemetry traces](https://opentelemetry.io/docs/concepts/signals/traces/).
-
-## Once the first release works
-
-Keep an operating log through months 7–12 if people are using the project. Each month, choose the next problem from usage, incidents or a real request. Keep dated evidence of work, including quiet maintenance such as upgrading a dependency, practising recovery, fixing an accessibility regression or reviewing a contribution.
-
-Choose one extension based on evidence. A tutor who repeatedly fills cancellations might benefit from a fair waitlist. A second booking channel may justify a webhook and reconciliation job. Several teams trying to reproduce the same bug might justify extracting the retry lab as a reusable test tool.
-
-A useful release note names the behaviour that changed, how to reproduce it, the trade-off and a link to the test. Mark drills as drills and keep unmeasured outcomes open.
+Use monthly release cycles only if there is a real problem to address. For each cycle write [one user story](https://www.gov.uk/service-manual/agile-delivery/writing-user-stories), validate it, deliver a small change, observe it and issue [release notes](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository). Choose from real feedback, [a postmortem](https://sre.google/workbook/postmortem-culture/), an accessibility regression, an old-client incompatibility, a [webhook reconciliation problem](https://docs.stripe.com/webhooks) or a [recovery rehearsal](https://pachulski.dev/course/system-design/13-recovery). Record actual maintenance dates, who used it with permission, and what you learned. Keep independent project work, user pilots and paid engagements distinct.

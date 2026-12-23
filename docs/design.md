@@ -1,5 +1,7 @@
 # Decision 001 · A timeout means the outcome is unknown
 
+This optional worked example is on the reference branch. For the independent exercise, [start with the brief](https://github.com/trOnk12/lastslot/tree/from-scratch).
+
 **Status** — The Kotlin reducer, SQL function and browser lab demonstrate parts of this decision separately. The HTTP flow below is the target for [issue 3](https://github.com/trOnk12/lastslot/issues/3).
 
 A tutor can teach one person at a time. Alex and Sam both see an available slot. Even a perfectly up-to-date availability check can go stale between reading the schedule and tapping Book.
@@ -27,7 +29,7 @@ sequenceDiagram
     S-->>A: 201 with b1
 ```
 
-**Control case.** Roll back the first transaction, then let Sam submit. This time Sam wins. Alex sees the same timeout as before, but retrying with the original key now yields a genuine conflict. The phone cannot distinguish these histories without hearing from the service.
+**Control case.** Roll back the first transaction, then let Sam submit. This time Sam wins. Alex sees the same missing reply as before, but retrying with the original key now yields a genuine conflict. The phone cannot distinguish these histories without hearing from the service.
 
 ## Four identities worth keeping apart
 
@@ -38,7 +40,7 @@ sequenceDiagram
 | Attempt | One delivery attempt on the device | Ignore an old callback after a new attempt starts. |
 | Booking ID | One accepted booking | Display and reconcile the same business record. |
 
-The examples use short keys. A real client should generate an opaque ID for each new intent and persist it before sending. The example label `b1` represents an opaque booking ID. PostgreSQL generates a numeric ID, which can have gaps even when only one row exists.
+See [the retry identity exercise](https://pachulski.dev/course/system-design/04-retry-identity) and [PostgreSQL transaction isolation](https://www.postgresql.org/docs/17/transaction-iso.html). The examples use short keys. A real client should generate an opaque ID for each new intent and persist it before sending. The example label `b1` represents an opaque booking ID. PostgreSQL generates a numeric ID, which can have gaps even when only one row exists.
 
 ## Proposed HTTP contract
 

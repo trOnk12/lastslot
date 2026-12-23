@@ -4,6 +4,12 @@ A tutor has 18:00 and 19:00 open. The message says “We wtorek dopiero po osiem
 
 This is an offline evaluation. The only possible outputs are a suggestion and a request for clarification. The evaluator has no calendar connection, model client or write tools. Availability is a snapshot for a single synthetic week in one timezone. A real submission must recheck the slot, bind the authenticated actor and require explicit human approval.
 
+## Known limitations to reproduce
+
+This is the historical baseline. The exported IDs include clues such as `cancel` and `taken`. The output parser can overwrite a [duplicate JSON field](https://docs.python.org/3/library/json.html#repeated-names-within-an-object). A candidate that always asks for clarification gets just 6/12, yet exits successfully. Treat the recorded 12/12 as a worked example with label hints. It cannot establish performance on unseen requests.
+
+For [week 17](../docs/weeks/05-ai.md#week-17), write a separate evaluator. Demonstrate these failure cases, then add neutral IDs, duplicate-field rejection and an explicit usefulness threshold. Read [Same question, different answers](https://pachulski.dev/course/llm/05-same-question-different-answers) and [Anthropic’s evaluation guide](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) before drawing conclusions.
+
 ## Reproduce the first comparison
 
 Run from the repo root with Python 3.10+ and no packages.
@@ -25,7 +31,7 @@ The literal matcher missed two “after six” requests and a Polish correction.
 
 ## Run your own trial
 
-Export only the inputs. Give them and the instructions below to an assistant without repository access. Use synthetic data. Keep the labels and saved answers out of its context.
+To reproduce the historical protocol, export the inputs with their original IDs. Give them and the instructions below to an assistant without repository access. Use synthetic data. Keep the labels and saved answers out of its context.
 
 ```sh
 python3 assistant/evaluate.py --inputs > inputs.local.json

@@ -1,69 +1,58 @@
 # LastSlot
 
-**You tap Book. The phone times out. Is the lesson yours?**
+**You tap Book. The connection drops. Is the lesson yours?**
 
-A tutor has one lesson left on Tuesday at 18:00. Alex books it. The server saves the booking, but the reply never reaches the phone. Sam approves a request for the same lesson through a scheduling assistant. When Alex reconnects, both clients could show “slot taken”. One of them owns the booking.
+A tutor has one lesson left on Tuesday at 18:00. Alex receives no answer after tapping Book. Sam wants the same time. Build the client, database and service that can tell each person what happened. Later, give a scheduling assistant permission to suggest a time while the user retains control of the booking.
 
-[Try the lab](#try-the-lab) · [Follow the 24-week roadmap](ROADMAP.md) · [Take the first issue](https://github.com/trOnk12/lastslot/issues/1) · [See what passed](docs/verification.md)
+## Start with an empty project
 
-## Try the lab
+**[Open the from-scratch branch](https://github.com/trOnk12/lastslot/tree/from-scratch)** · [Day 1](https://github.com/trOnk12/lastslot/issues/1) · [120-day plan](ROADMAP.md) · [Six assessments](docs/assessments.md)
 
-[Download the ZIP](https://github.com/trOnk12/lastslot/archive/refs/heads/main.zip), extract it and open **lab/index.html** in a browser. Or clone the repository.
+The **from-scratch** branch contains the problem statement, mentoring instructions and a Git ignore file. It starts before the worked examples were added. There are no classes, tests, schemas, Gradle projects or model answers. You write them.
+
+**From your phone**, open [the first brief](https://github.com/trOnk12/lastslot/blob/from-scratch/README.md) and write two possible histories for that missing reply. Make a prediction before reading the first lesson.
+
+**At your keyboard**, [clone just the starting branch](https://git-scm.com/docs/git-clone) and [create an integration branch](https://git-scm.com/docs/git-switch).
 
 ```sh
-git clone https://github.com/trOnk12/lastslot.git
+git clone --single-branch --branch from-scratch https://github.com/trOnk12/lastslot.git
 cd lastslot
-python3 -m http.server 8000 --bind 127.0.0.1 --directory lab
+git switch -c my-build
 ```
 
-Open [localhost:8000](http://127.0.0.1:8000). Click **Book as Alex**, then **Approve Sam’s request**. Choose **Use new key a2**. Before clicking **Compare with a1**, predict which of these will change — the database row, the response, or the message on Alex’s phone.
+Keep your work on `my-build` in a repository you can write to. Use [feature branches](https://docs.github.com/en/get-started/using-github/github-flow) and target your integration branch when [opening pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request). The course and optional experiments live on `main`. You can read the lessons online without merging those files into your implementation.
+
+## What you will build
+
+The roadmap budgets five eight-hour days a week for 24 weeks. Every week includes a concrete problem, a prediction, targeted readings, five daily assignments, acceptance checks and an AI review exercise. Each block ends with a release rehearsal. Use the [coaching prompts](docs/ai-workflow.md) to practise AI-assisted engineering without handing over the coding.
+
+| Weeks | What to demonstrate |
+| --- | --- |
+| [01–04 · Kotlin and Spring Boot](docs/weeks/01-backend.md) | Race two API processes against PostgreSQL. Lose the reply after a commit. Show the difference after rollback. |
+| [05–08 · Android](docs/weeks/02-android.md) | Recover after process death. Make the outcome understandable with TalkBack. |
+| [09–12 · Kotlin Multiplatform](docs/weeks/03-kmp.md) | Coordinate two clients. Reschedule a lesson without losing a confirmed time. |
+| [13–16 · Identity and delivery](docs/weeks/04-delivery.md) | Protect old receipts, recover a crashed worker and roll back an application release. |
+| [17–20 · AI](docs/weeks/05-ai.md) | Measure bilingual scheduling suggestions and diagnose a failure with read-only tools. |
+| [21–24 · Operations](docs/weeks/06-operations.md) | Trace slow bookings, recover a backup and hand the service to a reviewer. |
+
+These are planned builds. The [course review](docs/review.md) explains the design decisions and remaining limits.
+
+## Optional reference lab
+
+This branch also preserves four small AI-assisted experiments. They run independently. A learner can skip all four. Compare them only after making an independent attempt.
 
 <details>
-<summary>Show the two endings</summary>
+<summary>Open the worked examples and their limitations</summary>
 
-| Request | Server decision | What the client knows |
+| Experiment | Prerequisite | Scope |
 | --- | --- | --- |
-| Alex sends key `a1` | Creates booking `b1`. Response lost. | Unknown |
-| Sam sends key `s1` | Returns 409 | This request lost |
-| Ending A · Alex retries with a new key `a2` | Returns 409 | The original outcome is still unknown |
-| Ending B · Alex retries with the original key `a1` | Replays 201 and `b1` | Confirmed |
+| [Browser simulation](lab/index.html) | Browser | Compare two retry choices. No live model or backend. |
+| [Kotlin reducer](shared/README.md) | Kotlin CLI and JDK | Injected responses and reconstructed state. No Android app. |
+| [Database race](database/README.md) | Python 3.10+ and PostgreSQL or Docker | Two concurrent sessions against one fixed occurrence. |
+| [AI scoring exercise](assistant/README.md) | Python 3.10+ | Historical development examples with known limitations. |
 
-Both endings leave one booking in the database. A unique slot keeps two people from winning. A stored result lets the original winner recover their receipt. That second guarantee is why the phone needs to remember its key before it sends the first request.
+For the browser lab [download the main ZIP](https://github.com/trOnk12/lastslot/archive/refs/heads/main.zip) separately, extract it and open `lab/index.html`. Compare both outcomes. The [design note](docs/design.md) and [verification record](docs/verification.md) describe what the experiments show. A passing lab is separate from completing the course.
 
 </details>
 
-[See the sequence diagram](docs/design.md) and the control case in which Sam wins, even though Alex sees exactly the same timeout.
-
-## What works today
-
-The four experiments run independently. The browser simulates both clients and the server. It makes no calls to an AI model or a database. The Kotlin and SQL checks exercise their own implementations of the same booking rules.
-
-| Start with | What you can investigate | Requirements |
-| --- | --- | --- |
-| [Interactive lab](lab/index.html) | Compare both retries and inspect the request trace | A browser |
-| [Kotlin state machine](shared/README.md) | Lose a reply, restore a pending intent, ignore a stale callback | Kotlin compiler and JDK |
-| [PostgreSQL transactions](database/README.md) | Force two sessions to compete, replay a receipt and roll back a write | Python 3.10+ and Docker or local PostgreSQL |
-| [Assistant evaluation](assistant/README.md) | Compare a literal parser and one recorded AI response on 12 Polish and English requests | Python 3.10+, no API key |
-
-The [verification log](docs/verification.md) distinguishes local results, intentional failures and checks still to run. The Spring Boot service, connected Android app, second KMP target and live model integration are planned work.
-
-## Build along
-
-Start with [issue 1](https://github.com/trOnk12/lastslot/issues/1). Alex signs out while the request is queued. Sam signs in on the same phone. Can the worker send Alex’s booking under Sam’s account? This is a small Kotlin exercise you can do before installing Android Studio.
-
-| Weeks | Deliverable | Question the demo answers |
-| --- | --- | --- |
-| 01–04 | [A Kotlin and Spring Boot API](https://github.com/trOnk12/lastslot/issues/2) with PostgreSQL | What happens when the connection dies after commit? |
-| 05–08 | Android, Compose, Room and WorkManager | Can a TalkBack user recover after process death? |
-| 09–12 | Kotlin Multiplatform and a second client | What if two devices reschedule into one opening? |
-| 13–16 | Identity, events, a Java consumer and CI/CD | Can a worker crash without losing the booking or duplicating a notification? |
-| 17–20 | Bilingual AI evaluation, human approval and read-only tools | Does the assistant improve scheduling and know when to ask? |
-| 21–24 | Tracing, load tests, recovery drills and a pilot | Can a maintainer diagnose and recover an incident? |
-
-The [weekly plan](ROADMAP.md) gives each week a deliverable, a failure to reproduce and evidence to keep. Follow it in your own branch, or open an [experiment](https://github.com/trOnk12/lastslot/issues/new?template=experiment.md) with a small reproducible case.
-
-## Working with AI
-
-Try [the coding-agent exercise](docs/ai-workflow.md). Ask an agent for a counterexample. Predict the result yourself. Break one assumption in a temporary copy and see whether the test notices. Include the evidence in your pull request.
-
-The first version was developed with AI assistance. All examples use synthetic data. Please keep private messages, production logs, secrets and real learner details out of issues and pull requests.
+Use only synthetic examples in public issues, recordings and pull requests.

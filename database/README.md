@@ -1,5 +1,7 @@
 # LastSlot database experiment
 
+Optional worked example · [One conditional write](https://pachulski.dev/course/system-design/03-conditional-write) · [Read Committed](https://www.postgresql.org/docs/17/transaction-iso.html) · [Build your own service](../docs/weeks/01-backend.md#week-02)
+
 Two people want Tuesday at 18:00. If Alex's phone loses the reply after the booking commits, which ID will Alex see when the phone retries?
 
 ## Run the six tests

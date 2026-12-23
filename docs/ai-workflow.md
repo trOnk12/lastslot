@@ -1,52 +1,44 @@
-# Working with a coding agent
+# Learn to direct and review AI while writing your own code
 
-## Try a review before asking for code
+[Roadmap](../ROADMAP.md) · [First assignment](https://github.com/trOnk12/lastslot/issues/1) · [Assessment rubric](assessments.md)
 
-Open [issue 1](https://github.com/trOnk12/lastslot/issues/1). Alex taps Book, the app dies and Sam signs in on the same phone. The pending command belongs to Alex. The credentials available when a worker wakes up belong to Sam.
+The default on [the learner branch](https://github.com/trOnk12/lastslot/tree/from-scratch) is read-only coaching. You own the design, source code, tests, commits and release decision. You can practise using an agent without giving it the implementation.
 
-Write down your prediction. Now give Claude Code, Codex or a similar tool this first task.
+## One complete review loop
 
-> Read shared/README.md, the booking reducer and its checks. Trace one account switch after a timeout. Identify the first place the client could dispatch under the wrong identity. Separate evidence in the code from guesses about future adapters. Propose two counterexamples and the smallest test for each. Do not edit files.
+1. **Predict before opening an agent.** Write two possible server histories after one lost response. State what the client observed and what you still cannot know. Write a failing assertion yourself.
+2. **Ask for questions.** Use the first prompt below. Respond from memory before reading any suggested material.
+3. **Implement and test.** Inspect the diff. Explain the effect of removing your most important condition. Try that change on a temporary branch. Read [a passing test that missed a duplicate](https://pachulski.dev/learning/one-tap-two-trips) and [the limits of mutation testing](https://pachulski.dev/measured/004-ai-written-tests/).
+4. **Request a bounded review.** Give the reviewer the requirement and your diff. Ask for the strongest counterexample. Verify every claim. [Google’s code review checklist](https://google.github.io/eng-practices/review/reviewer/) and [GitHub’s AI review exercise](https://docs.github.com/en/copilot/tutorials/review-ai-generated-code) make useful standards.
+5. **Leave evidence.** Keep a trace or failed assertion, your change, the repeated result and one residual risk. If the reviewer was wrong, explain why. If the agent found nothing, say that. Never invent a review story.
 
-Check the answer. Does the reducer even know which identity is signed in? Where would a session change between a check and a send? Pick a failure and write its expected outcome yourself.
+### Before code
 
-## Delegate one bounded change
+> I am the programmer. Do not edit files or show a solution. Ask me one question about a way my requirement could fail. Wait for my prediction before asking the next question. Do not inspect reference implementations.
 
-> Add a failing Kotlin check for a restored command owned by Alex when Sam is signed in. Limit edits to shared/src/jvmTest. Use the existing test style and no new dependencies. Do not clear the pending command. Report the exact command and failure. If a necessary interface is missing, describe it and stop.
+### After your first attempt
 
-A compiler error from a missing interface and a failing behavioural assertion tell you different things. Define the smallest interface needed, show the bad behaviour, then use a fresh diff for the fix. For this exercise, implement the critical decision yourself. Keep the agent available for alternative designs, edge cases and review.
+> Review only my diff and this acceptance criterion. Give the highest-impact finding first. Name the affected file, a concrete sequence of events, what the user would see and the check that could disprove your claim. Distinguish observed behaviour from guesses. No patch.
 
-## Challenge the result
+### When stuck
 
-- **Change the timeline.** Sign out after a worker accepts a job and before the network adapter obtains credentials. Check the owner again at the actual boundary.
-- **Test the test.** Reintroduce one defect in a temporary copy. Check that the intended assertion fails. [See the retry example](verification.md).
-- **Read the patch aloud.** Which invariant did you protect? Who can still violate it? What would be lost if the new check were removed?
-- **Compare behaviour.** An agent can propose a plausible explanation for an old callback. The trace and the test decide whether the explanation fits.
-- **Record one decision.** Save the brief, the relevant diff, the command, the observed result, your reasoning and what remains uncertain. Link the PR. A fabricated rejection or incident teaches the wrong lesson.
+> Give one hint or one primary reading. Do not provide pseudocode. Ask me to predict what happens if I change a single event. Stop there.
 
-## Example work split for a week
+### During a fault drill
 
-| Session | Your part | Useful agent role | Output |
-| --- | --- | --- | --- |
-| 1 · 45 min | Define the user problem and invariant | Challenge your sequence of events | A small issue and a prediction |
-| 2 · 90 min | Write or review the failing test | Suggest alternate inputs | A reproducible failure |
-| 3 · 2 hours | Implement the critical path and explain it | Draft repetitive adapters or fixtures | A small diff and passing tests |
-| 4 · 90 min | Change one assumption and inspect the failure | Review without seeing your intended conclusion | A regression test or an explicit limitation |
-| 5 · 45 min | Explain one trade-off without assistance | Ask follow-up questions | A demo, short decision note or release entry |
+> Here is a redacted synthetic trace. Separate facts from hypotheses. What additional observation would distinguish the two most likely causes? Do not assume a server commit just because a client timed out.
 
-## Keep the two AI tasks separate
+## How to increase difficulty
 
-**Engineering assistant.** A coding tool can read synthetic fixtures, suggest code and run local tests under review. Keep real learner messages, credentials, personal information and production data outside its context. Review new dependencies and changes to permissions explicitly.
+| Weeks | Use the agent for | You must verify |
+| --- | --- | --- |
+| 01–04 | Question a specification or propose a race timeline | The failing test, committed rows and HTTP outcomes |
+| 05–08 | Challenge a lifecycle or accessibility claim | Device observations, focus and speech, beyond screenshots |
+| 09–12 | Review shared versus platform-specific work | Executed tests on named targets and an old client |
+| 13–16 | Trace authority and replay after a crash | Real token checks, provider records and rollback evidence |
+| 17–20 | Critique evaluation design and interpret a read-only trace | Held-out evidence, unavailable data and the final release decision |
+| 21–24 | Generate competing diagnoses from incomplete evidence | A discriminating measurement, recovery run and postmortem |
 
-**Scheduling assistant.** The product experiment accepts a scheduling message and a snapshot of open times. It can propose one time or ask for clarification. The [evaluation suite](../assistant/README.md) scores this decision. The model never gets a booking credential. The future authenticated service will require an exact user-approved intent and validate availability in a transaction.
+**Tool setup.** Review [Claude Code’s workflow guidance](https://code.claude.com/docs/en/best-practices) and [project memory imports](https://code.claude.com/docs/en/memory) or [Codex project instructions](https://developers.openai.com/codex/guides/agents-md/). The learner branch contains mentoring instructions. Confirm a tool actually loaded them before sharing a task. Instructions do not enforce permissions. Keep secrets, live records and private learner data out of prompts and fixtures. Use a read-only session when available.
 
-## Interview rehearsal
-
-Ask the agent to pose one question at a time without hints. Answer on paper, then verify the answer with a runnable example.
-
-1. What does a timeout prove? Which two server histories could have produced it?
-2. Can two users submit the same key safely? Which field must the server derive?
-3. Why is in-memory locking insufficient once there are two service instances?
-4. When does a worker stop retrying? What happens after a process restart?
-5. What can be shared across Android and iOS, and where does lifecycle handling stay?
-6. A model improved from 9/12 to 12/12 on development examples. Which experiment would justify rolling it out?
+**Independent checkpoint.** Once per week, reproduce the core behaviour without an assistant, then explain what would break if a dependency vanished. Once per block, invite a human engineer to review a small change if possible. Count only feedback that actually happened.
