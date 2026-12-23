@@ -1,6 +1,6 @@
 # Timed practice interviews
 
-[Timetable](README.md) · [Private scorecard](README.md#scorecard) · [Kotlin setup](https://kotlinlang.org/docs/command-line.html)
+[Daily plan](../../ROADMAP.md#choose-a-week) · [Private scorecard](README.md#scorecard) · [Kotlin setup](https://kotlinlang.org/docs/command-line.html)
 
 **Use one card per sitting.** Have a partner reveal only the current prompt, or expand the sections yourself as the timer runs. Work in English. Use zero-based indices throughout. A mock uses 45 minutes without AI, search, completion or a compiler. Save the original answer before verification. These are invented problems with practice timings.
 
@@ -8,9 +8,11 @@
 - **B** — Spend 5 minutes selecting a real incident and stating the decision, then 15 in conversation about actions, alternatives and impact. At minute 20 reveal the change. Spend 15 minutes on it, then 10 on challenges, a concise reflection and questions for the interviewer. Alone, pause to ask “What evidence supports that?” and “What did the other person see?” Avoid a 45-minute monologue.
 - **R** — Use the T timing with a second coding requirement in place of the Android discussion. Use your final 5 minutes to trace the changed code.
 
-**After the timer**, allow 15 minutes. Open the last section for that card. Compile the exact frozen Kotlin and run your own tests for a coding mock. Score the frozen attempt, record any help, then plan a retry. If you've already seen a card, ask a partner for an original variant before counting it as unseen. Never use questions from a real interview.
+**After the timer**, allow 15 minutes. Open the last section for that card. Compile the exact frozen Kotlin and run your own tests for a coding mock. Score the frozen attempt, record any help, then plan a retry. If you've already seen a card, ask a partner for an original variant before counting it as unseen. Never use questions from a real interview. Return to the linked project day. Carry one general lesson into its test or release decision. If the problem was deliberately unrelated, explain the limit of the analogy and continue with the planned check. Keep the timed solution out of the app.
 
 ## T1
+
+[Return to day 005](../weeks/01-backend.md#week-01)
 
 <details>
 <summary>Start the clock and open the prompt</summary>
@@ -34,6 +36,8 @@ For active A, trace A/x/2, B/x/9, A/y/1, A/x/1, A/y/3. Expect A/x/2 then A/y/3. 
 
 ## B1
 
+[Return to day 010](../weeks/01-backend.md#week-02)
+
 <details>
 <summary>Start the clock and open the prompt</summary>
 
@@ -55,6 +59,8 @@ Name one thing you initiated, one thing someone else decided, one user-visible o
 </details>
 
 ## T2
+
+[Return to day 015](../weeks/01-backend.md#week-03)
 
 <details>
 <summary>Start the clock and open the prompt</summary>
@@ -78,6 +84,8 @@ For [0,5), [8,17) against [5,8), [10,16), d = 6 gives 10. For d = 7 there is no 
 
 ## B2
 
+[Return to day 020](../weeks/01-backend.md#week-04)
+
 <details>
 <summary>Start the clock and open the prompt</summary>
 
@@ -99,6 +107,8 @@ Check for a specific change someone else could have observed. State whether you 
 </details>
 
 ## T3
+
+[Return to day 025](../weeks/02-android.md#week-05)
 
 <details>
 <summary>Start the clock and open the prompt</summary>
@@ -122,6 +132,8 @@ For a@0, b@1, a@4, a@5 there is no trigger. Append a@5 and expect index 4. Check
 
 ## B3
 
+[Return to day 029](../weeks/02-android.md#week-06)
+
 <details>
 <summary>Start the clock and open the prompt</summary>
 
@@ -143,6 +155,8 @@ Separate the historical answer from the hypothetical. Include a point at which y
 </details>
 
 ## T4
+
+[Return to day 030](../weeks/02-android.md#week-06)
 
 <details>
 <summary>Start the clock and open the prompt</summary>
@@ -166,6 +180,8 @@ For [1,4,8], [], [1,2,8], [2,3], expect [1,2,3,4,8]. Test zero lists. Account fo
 
 ## B4
 
+[Return to day 034](../weeks/02-android.md#week-07)
+
 <details>
 <summary>Start the clock and open the prompt</summary>
 
@@ -187,6 +203,8 @@ Identify the individual's growth, any burden you added and your evidence. Descri
 </details>
 
 ## T5
+
+[Return to day 035](../weeks/02-android.md#week-07)
 
 <details>
 <summary>Start the clock and open the prompt</summary>
@@ -214,6 +232,8 @@ Reserve these two coding-only exercises for separate sessions after week 7.
 
 ## R1
 
+[Return to day 036](../weeks/02-android.md#week-08)
+
 <details>
 <summary>Start the clock and open the prompt</summary>
 
@@ -236,6 +256,8 @@ For [3,−1,−2,4,−4,7] and zero, expect (0,5). For [2,−2,3,−3,9] and 9 e
 
 ## R2
 
+[Return to day 037](../weeks/02-android.md#week-08)
+
 <details>
 <summary>Start the clock and open the prompt</summary>
 
@@ -256,4 +278,4 @@ For a root with children L and R, L with children X and Y, and X with one leaf Z
 [K09](kotlin.md#k09) · [K11](kotlin.md#k11)
 </details>
 
-[Score the attempt](README.md#scorecard) · [Back to the timetable](README.md)
+[Score the attempt](README.md#scorecard) · [Back to the daily plan](../../ROADMAP.md#choose-a-week)

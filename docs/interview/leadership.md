@@ -1,6 +1,6 @@
 # Googleyness and leadership practice
 
-[Timetable](README.md) · [Four leadership mocks](mocks.md#b1) · [Scorecard](README.md#scorecard)
+[Daily plan](../../ROADMAP.md#choose-a-week) · [Four leadership mocks](mocks.md#b1) · [Scorecard](README.md#scorecard)
 
 **Start with one decision you actually made.** Think of an Android release where a user could not complete a task, a teammate disagreed with you or you had to work without a clear owner. What changed because you acted? A colleague listening to your answer should recognise the events.
 
@@ -14,11 +14,13 @@ Use [Google's leadership video](https://www.youtube.com/watch?v=2Cr3-et4xkI) for
 4. **10 min** — Ask a partner to interrupt with the challenge below. Alone, reveal it after your first answer and reply without notes. Give the strongest fair account of the other person's view.
 5. **15 min** — Review your own practice notes. Highlight each vague “we”, unsupported number and missing alternative. Retell the weaker answer in two minutes. Score it and choose a different example for next time.
 
-Keep your notes private. Use anonymised incidents, observable evidence and honest limits. If no metric exists, describe what someone actually saw and what remains unknown. Never turn a hypothetical into a work claim.
+After practising, return to today’s LastSlot decision. Write one sentence a reviewer could challenge and link a synthetic observation. A solo rehearsal is a hypothetical. Use a past work example only when it actually happened. Keep your notes private. Use anonymised incidents, observable evidence and honest limits. If no metric exists, describe what someone actually saw and what remains unknown. Never turn a hypothetical into a work claim.
 
 > Private story card · Working title `___` · Decision I owned `___` · Other person's concern `___` · Two options `___` · Action I took `___` · Team contribution `___` · Evidence `___` · What I would change `___`
 
 ## L1
+
+[Return to day 004](../weeks/01-backend.md#week-01)
 
 1. When did you persuade a team to prioritise an issue without having the authority to decide?
 2. Which technical concern did you make understandable to a non-engineer?
@@ -35,6 +37,8 @@ The product lead thinks the workaround is good enough. What would actually chang
 
 ## L2
 
+[Return to day 009](../weeks/01-backend.md#week-02)
+
 5. Describe a design disagreement where the other engineer had a strong argument.
 6. When did a reviewer change your mind? What did you change in the implementation?
 7. Tell me about a time you supported a decision you disagreed with. How did it work out?
@@ -49,6 +53,8 @@ Your first theory proves wrong in front of both teams. What do you say next, and
 [Google Engineering Practices on resolving review conflict](https://google.github.io/eng-practices/review/reviewer/pushback.html) · [A duplicate that passed a test](https://pachulski.dev/learning/one-tap-two-trips)
 
 ## L3
+
+[Return to day 014](../weeks/01-backend.md#week-03)
 
 9. Tell me about an ambiguous project where you had to define success.
 10. When did you decide with incomplete information? What was reversible?
@@ -65,6 +71,8 @@ A customer disputes your explanation. Which observation would distinguish your t
 
 ## L4
 
+[Return to day 019](../weeks/01-backend.md#week-04)
+
 13. What was a mistake you personally made that affected someone else?
 14. When did you take responsibility for an issue outside your part of the system?
 15. Which change did you reverse, and what signal led you to reverse it?
@@ -79,6 +87,8 @@ Your team wants to move on as soon as the release is stable. Which prevention st
 [Google SRE postmortem practice](https://sre.google/workbook/postmortem-culture/) · [A rollback experiment](https://pachulski.dev/measured/007-rollback/)
 
 ## L5
+
+[Return to day 024](../weeks/02-android.md#week-05)
 
 17. When did someone you mentored become able to solve a problem independently? How did you tell?
 18. What difficult feedback changed your day-to-day engineering habits?
@@ -97,4 +107,4 @@ Your first mentoring approach slows the team and the engineer asks for more auto
 
 Choose a story at random. Give a two-minute answer without notes, then answer “What would the other person say?” and “What happened after you left the room?” If the outcome is unknown, say so. If you have five stories about being right and none about changing your mind, revisit your selection before [the next mock](mocks.md).
 
-[Back to the timetable](README.md)
+[Back to the daily plan](../../ROADMAP.md#choose-a-week)

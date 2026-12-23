@@ -1,26 +1,28 @@
-# Google interview practice for Android engineers
+# Google interview practice inside LastSlot
 
-**Start now** · [First Kotlin question](kotlin.md#k01) · [Android cases](android.md) · [Leadership](leadership.md) · [Mock interviews](mocks.md) · [Back to LastSlot](../../ROADMAP.md)
+**[Start with day 001](../weeks/01-backend.md#week-01)** · [Project roadmap](../../ROADMAP.md#choose-a-week) · [Scorecard](#scorecard) · [Six releases](../assessments.md)
 
-You have four lesson credits worth 30, 20, 40 and 30 minutes. Find two that add up to 60. If two answers work, what would you ask before choosing one? Explain it in English before opening an editor.
+The daily assignments in the project roadmap are the schedule. Start with the problem linked from the current checkbox. Finish the timed attempt, follow the return link, and use one observation in the feature or test on that line. Start with a blank project. The questions are original practice exercises. The timings and scores are training choices. Follow your invitation for the actual format.
 
-This seven-week track uses LastSlot as a source of problems. Start before the app exists. You will write Kotlin, defend Android design choices under changing conditions and explain decisions from your own experience. The questions are original practice exercises. The timings and scoring below are training choices. Follow your invitation for the actual format.
+## Your first day
 
-## Five hours a week
+Alex tapped Book, the connection dropped and Sam wants the same slot. Write two histories that would look identical on Alex’s phone. Then open [K01](kotlin.md#k01) and work through the four recorded attempts. What does the sequence reveal about command identity? Which fact still needs evidence from the server?
 
-Use the **first hour** of five workdays for seven weeks. This replaces the existing fundamentals hour in the [120-day plan](../../ROADMAP.md#a-working-day). Keep the remaining seven hours for engineering. You can also follow these 35 sessions independently. No starter code, paid service or live backend is required.
+After the attempt, create the Kotlin project yourself. Use the same synthetic attempts for your first test of a lost reply. Keep the changed-slot case for the transaction tests. Finish [the first issue](https://github.com/trOnk12/lastslot/issues/1) over the week and check the [same scenario at each release](../../ROADMAP.md#follow-one-booking-through-the-project).
 
-| Week | Five sessions in order |
+## Where the exercises live
+
+| Project days | Practice inside the daily work |
 | --- | --- |
-| 1 | [K01 Pair](kotlin.md#k01) · [A1 State](android.md#a1) · [K02 Window](kotlin.md#k02) · [L1 Influence](leadership.md#l1) · [T1 Mixed mock](mocks.md#t1) |
-| 2 | [K03 Boundaries](kotlin.md#k03) · [A2 Ownership](android.md#a2) · [K04 Peak](kotlin.md#k04) · [L2 Conflict](leadership.md#l2) · [B1 Leadership mock](mocks.md#b1) |
-| 3 | [K05 Nesting](kotlin.md#k05) · [A3 Concurrency](android.md#a3) · [K06 Lists](kotlin.md#k06) · [L3 Ambiguity](leadership.md#l3) · [T2 Mixed mock](mocks.md#t2) |
-| 4 | [K07 Dispatch](kotlin.md#k07) · [A4 Networking](android.md#a4) · [K08 Calendar](kotlin.md#k08) · [L4 Mistakes](leadership.md#l4) · [B2 Leadership mock](mocks.md#b2) |
-| 5 | [K09 Hierarchy](kotlin.md#k09) · [A5 UI](android.md#a5) · [K10 Prefix](kotlin.md#k10) · [L5 Growth](leadership.md#l5) · [T3 Mixed mock](mocks.md#t3) |
-| 6 | [K11 Transfers](kotlin.md#k11) · [A6 Runtime](android.md#a6) · [K12 Dependencies](kotlin.md#k12) · [B3 Leadership mock](mocks.md#b3) · [T4 Mixed mock](mocks.md#t4) |
-| 7 | [K13 Routes](kotlin.md#k13) · [A7 Battery](android.md#a7) · [K14 Budget](kotlin.md#k14) · [B4 Leadership mock](mocks.md#b4) · [T5 Mixed mock](mocks.md#t5) |
+| [001–015](../weeks/01-backend.md#week-01) | Identify retries, measure overlapping calls and reconstruct two failure histories while you develop the API. |
+| [016–025](../weeks/01-backend.md#week-04) | Use dated slots and a real Android screen to check identity, accessibility and recovery. |
+| [026–035](../weeks/02-android.md#week-06) | Challenge worker scheduling, offline history and stale responses. In weeks 6 and 7 rehearse both leadership and technical interviews. |
+| [036–037](../weeks/02-android.md#week-08) | Two reserved coding mocks. Keep the prompts closed until you start a timer. |
+| [038–120](../../ROADMAP.md#keep-the-first-hour-difficult) | Revisit the same decisions as two clients, authenticated users, AI and operational failures change the assumptions. |
 
-For a later coding round, keep [two further 45-minute questions](mocks.md#later-round) unopened. Use two subsequent first-hour slots. If the interview is brought forward, try K01, A1, L1, T1 and B1 first, then spend the remaining sessions on the weakest area. If the date moves back, practise unseen variants instead of memorising earlier answers.
+Use the [Kotlin](kotlin.md), [Android](android.md), [leadership](leadership.md) and [mock](mocks.md) pages as question banks. On a rehearsal day, return to the project only after saving the timed attempt. An exercise that calls for a tree or a heap might justify a test fixture or a measurement. Decide whether the production problem warrants that structure.
+
+If time is short, prioritise [K01](kotlin.md#k01), [A1](android.md#a1), [L1](leadership.md#l1), [T1](mocks.md#t1) and [B1](mocks.md#b1) using the same synthetic story. Mark any work you have yet to test. If the date moves back, practise a changed constraint from the current project week.
 
 ## How to use one hour
 

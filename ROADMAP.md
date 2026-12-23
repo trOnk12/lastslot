@@ -6,9 +6,30 @@ This is a full-time practice plan for an experienced mobile developer learning b
 
 [First day](https://github.com/trOnk12/lastslot/issues/1) · [Assessments](docs/assessments.md) · [Working with an AI reviewer](docs/ai-workflow.md) · [Review findings](docs/review.md)
 
-## Interview option
+## One project from question to release
 
-Use the [seven-week Google interview track](docs/interview/README.md) for the first hour of days 001–035. Start with [K01](docs/interview/kotlin.md#k01). The 35 sessions replace the fundamentals exercises below during those weeks, including Friday's first hour. Keep the engineering assignments, review time and release assessments. Return to the usual first hour on day 036. If practising for a later coding round, use days 036 and 037 for the [two reserved mocks](docs/interview/mocks.md#later-round) and resume on day 038.
+**[Open week 01](docs/weeks/01-backend.md#week-01) and work down the five checkboxes.** Each checkbox is one day. The card numbers identify exercises, so follow the day numbers even when the cards appear out of order. The linked first-hour exercise and the project work on that line share a goal. There is one implementation on your own branch, one backlog and one set of release checks. The [Google interview guide](docs/interview/README.md) explains how to time a session. You do not need to follow a second calendar.
+
+1. **Predict.** Read today's problem before the tutorials. Explain a simple solution and its cost in English. Write Kotlin from a blank document on coding days. Use a timer and keep your first attempt.
+2. **Build.** Take one useful input, assumption or decision into the feature on that line. Rework it to fit the design you choose. A test fixture, a failed experiment or a reason to reject the algorithm can be more useful than shipping it.
+3. **Verify.** Run the feature against a counterexample. In the same pull request, show the synthetic case, what you observed, the check someone can repeat and the trade-off you chose. Leave interview scores and personal experience in your private notes. [Ask AI for critique](docs/ai-workflow.md) after your own review.
+
+### Follow one booking through the project
+
+Alex taps Book for Tuesday at 18:00. The phone receives no response. Keep that small example as a versioned test fixture and extend it as capabilities appear. The labels Tue 18 and Wed 18 distinguish slot IDs. Until the catalogue arrives, only Tue 18 is offered. Preserve old inputs for regression checks. Start each run with isolated data. Reuse the scenario, never real account details or a live request key.
+
+| When | What to keep | What later work must demonstrate |
+| --- | --- | --- |
+| [Day 001](docs/weeks/01-backend.md#week-01) | One actor, request key, slot and a missing reply. Add a second actor who independently uses the same key. | Explain which attempts belong together and what the client cannot know. |
+| [Days 008–015](docs/weeks/01-backend.md#week-02) | The same intent in two histories, one committed and one rolled back. | Prove different outcomes using independent reads. Check a changed payload **after** a receipt exists. |
+| [Days 016–025](docs/weeks/01-backend.md#week-04) | Replace the placeholder slot with a dated occurrence. Keep the mapping and reproduce the lost reply on Android. | Restart the process, compare the recovered booking ID and verify no other account can read it. |
+| [Days 026–040](docs/weeks/02-android.md#week-06) | A manual retry, a competing worker and a delayed response. | Verify the history and listen to what TalkBack announces. |
+| [Days 041–060](docs/weeks/03-kmp.md#week-09) | The original test data plus cancellation and a competing reschedule. | Compare two targets and distinguish the original receipt from the current booking. |
+| [Days 061–080](docs/weeks/04-delivery.md#week-13) | Workspace membership, a booking event and provider acknowledgements. | Deny a revoked actor and count business changes, sends and accepted notifications separately. |
+| [Days 081–100](docs/weeks/05-ai.md#week-17) | A proposed slot, the exact approved slot and a lost response. | Use the known example in development only. Keep the held-out evaluation independent. Show that a proposal alone cannot book anything. |
+| [Days 101–120](docs/weeks/06-operations.md#week-21) | A trace, a backup and the expected IDs of outstanding operations. | Give a reviewer the symptom alone. Restore and reconcile exact identities before resuming work. |
+
+If a mock deliberately uses an unfamiliar problem, finish it without opening your implementation. Afterwards, carry forward a useful check or say why the analogy fails. The application never needs extra features just to match a question.
 
 ## Before the first session
 
@@ -22,17 +43,17 @@ Use the [seven-week Google interview track](docs/interview/README.md) for the fi
 
 | Time | Assignment |
 | --- | --- |
-| 1 h | Work independently. Predict the result, practise one fundamental and write a falsifiable acceptance check. |
+| 1 h | Open today’s linked exercise or the weekly first-hour prompt. Work independently. Save one prediction to check during the build. |
 | 3 h | Write the smallest implementation and its tests. Keep ownership of the key decision. |
 | 2 h | Integrate it. Change timing, inject a fault or reproduce a stale-client bug. Capture an observable result. |
 | 1 h | Review the diff yourself, then ask a peer or agent for a counterexample. Verify the review. |
 | 1 h | Fix the highest-impact finding, document a trade-off or use this as a buffer. Finish with one reproducible command or device procedure. |
 
-Take breaks outside these working blocks. Keep two days each week free. Treat the hours as capacity. Spend extra time on the failing behaviour before adding another feature. The five daily tasks inside each week are checkboxes you can copy into your own issue. A checked box means you can show the evidence.
+Take breaks outside these working blocks. Keep two days each week free. Treat the hours as capacity. Spend extra time on the failing behaviour before adding another feature. Use the five daily checkboxes in the current week as your work list. A checked box means you can show the evidence.
 
 ## Choose a week
 
-Open a week for its daily assignments, worked reading, implementation references, failure case, acceptance checks and AI review exercise. Each **Start here** section begins with a relevant lesson on pachulski.dev. Predict the answer before opening it. Consult the other linked guides when you reach that part of the task.
+Open a week for its daily assignments, worked reading, implementation references, failure case, acceptance checks and AI review exercise. Each **Start here** section begins with a relevant lesson on pachulski.dev. Work on the daily prompt before opening the lesson. Consult the other linked guides when you reach that part of the task.
 
 | Week | Days | What must work by Friday |
 | --- | --- | --- |
@@ -63,7 +84,17 @@ Open a week for its daily assignments, worked reading, implementation references
 
 ## Keep the first hour difficult
 
-Practise the current problem on paper, then implement a tiny version without AI. State time and space costs. On Fridays defend a design decision without notes. Use [MIT 6.006 lecture notes](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/) and [Kotlin collection behaviour](https://kotlinlang.org/docs/collections-overview.html) as recurring references.
+Days 001–035 include 14 Kotlin exercises, seven Android cases, five leadership sessions and nine mocks. Days 036 and 037 reserve two later-round coding mocks. Keep either one sealed until needed and use that morning for the linked accessibility task instead.
+
+From week 08 onward each week has one **First hour this week** prompt. Use it with that day’s actual assignment. The reserved mocks take precedence when used. Rotate through the following five variations within the existing hours.
+
+1. Redraw the relevant flow from memory. Predict the first observable failure.
+2. Write a small Kotlin example or test from scratch for the changed constraint. Explain time and space costs.
+3. Try to break yesterday's assumption with a new input, different timing or a second actor. Check your prediction against the integrated build.
+4. Give a two-minute explanation in English for someone affected by the bug. Defend the decision from a teammate’s perspective and name one cost.
+5. Without notes, defend the change against a new constraint. On assessment days use the release defence for this step. Update the original test or record the limit of your evidence.
+
+The examples below are alternative prompts if you need a fresh variation. Use [MIT 6.006 lecture notes](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/) and [Kotlin collection behaviour](https://kotlinlang.org/docs/collections-overview.html) as recurring references.
 
 | Block | Independent challenge |
 | --- | --- |

@@ -6,7 +6,13 @@ The default on [the learner branch](https://github.com/trOnk12/lastslot/tree/fro
 
 ## During interview practice
 
-For the [interview track](interview/README.md), close the assistant before the timer starts. Freeze your answer and mark any help received. Afterwards, use the [review prompt](interview/README.md#preparing-responsibly) on the invented exercise. Keep assessment materials, real interview questions and personal stories out of AI tools.
+For the [first hour of the project day](interview/README.md), close the assistant before the timer starts. Freeze your answer and mark any help received. Afterwards, use the [review prompt](interview/README.md#preparing-responsibly) on the invented exercise. Keep assessment materials, real interview questions and personal stories out of AI tools.
+
+## Connect the timed attempt to the build
+
+Before using a tool, decide what the attempt changes in your project. Give the reviewer a synthetic history, your prediction and the observed result. A review finding earns a place in the same change only after you verify it. Carry that regression into the next applicable release. Keep private reflections outside Git.
+
+> I wrote this check after a LastSlot practice exercise. Ask me which assumption changes when a second client or a restarted process appears. Wait for my answer. Review my own test for one gap. Give me a counterexample without editing the implementation or test.
 
 ## One complete review loop
 
