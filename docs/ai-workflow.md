@@ -4,6 +4,10 @@
 
 The default on [the learner branch](https://github.com/trOnk12/lastslot/tree/from-scratch) is read-only coaching. You own the design, source code, tests, commits and release decision. You can practise using an agent without giving it the implementation.
 
+## During interview practice
+
+For the [interview track](interview/README.md), close the assistant before the timer starts. Freeze your answer and mark any help received. Afterwards, use the [review prompt](interview/README.md#preparing-responsibly) on the invented exercise. Keep assessment materials, real interview questions and personal stories out of AI tools.
+
 ## One complete review loop
 
 1. **Predict before opening an agent.** Write two possible server histories after one lost response. State what the client observed and what you still cannot know. Write a failing assertion yourself.

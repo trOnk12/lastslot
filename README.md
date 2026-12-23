@@ -22,6 +22,10 @@ git switch -c my-build
 
 Keep your work on `my-build` in a repository you can write to. Use [feature branches](https://docs.github.com/en/get-started/using-github/github-flow) and target your integration branch when [opening pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request). The course and optional experiments live on `main`. You can read the lessons online without merging those files into your implementation.
 
+## Google interview practice
+
+Spend the first hour of each workday on the [seven-week Android and Kotlin track](docs/interview/README.md). Begin with [two lesson credits that make an hour](docs/interview/kotlin.md#k01). You can do the exercise before installing anything. The track pairs Kotlin problems with Android cases, leadership questions and [timed mocks](docs/interview/mocks.md). All prompts are original. Keep your answers and scores private.
+
 ## What you will build
 
 The roadmap budgets five eight-hour days a week for 24 weeks. Every week includes a concrete problem, a prediction, targeted readings, five daily assignments, acceptance checks and an AI review exercise. Each block ends with a release rehearsal. Use the [coaching prompts](docs/ai-workflow.md) to practise AI-assisted engineering without handing over the coding.

@@ -6,6 +6,10 @@ This is a full-time practice plan for an experienced mobile developer learning b
 
 [First day](https://github.com/trOnk12/lastslot/issues/1) · [Assessments](docs/assessments.md) · [Working with an AI reviewer](docs/ai-workflow.md) · [Review findings](docs/review.md)
 
+## Interview option
+
+Use the [seven-week Google interview track](docs/interview/README.md) for the first hour of days 001–035. Start with [K01](docs/interview/kotlin.md#k01). The 35 sessions replace the fundamentals exercises below during those weeks, including Friday's first hour. Keep the engineering assignments, review time and release assessments. Return to the usual first hour on day 036. If practising for a later coding round, use days 036 and 037 for the [two reserved mocks](docs/interview/mocks.md#later-round) and resume on day 038.
+
 ## Before the first session
 
 - **On a phone** open the [brief](https://github.com/trOnk12/lastslot/tree/from-scratch) and write two histories of the same missing reply. Try it without hints. The first exercise is reasoning. The programming work needs a development environment.
