@@ -14,6 +14,8 @@ A tutor has one lesson left on Tuesday at 18:00. Alex presses Book. The connecti
 2. Can Sam still get the lesson?
 3. What can Alex’s phone safely say right now?
 
+**One project, one daily checklist.** Open [week 01](https://github.com/trOnk12/lastslot/blob/main/docs/weeks/01-backend.md#week-01). Start the first hour with [four retry attempts](https://github.com/trOnk12/lastslot/blob/main/docs/interview/kotlin.md#k01). Use that same synthetic history in today's Kotlin work. Keep your timed answers and personal notes private. The [interview guide](https://github.com/trOnk12/lastslot/blob/main/docs/interview/README.md) explains how to practise.
+
 **At the keyboard** — Create a minimal Kotlin project yourself. Make the smallest executable example of the situation. Write a failing test before implementing the first behaviour. No service, Android SDK, database, external model or paid account is required for this first exercise.
 
 **Acceptance** — A missing reply alone cannot produce a definitive success or rejection. Your test should fail if a future change makes that assumption. Include the failing observation, the passing command and one thing your example cannot establish.
